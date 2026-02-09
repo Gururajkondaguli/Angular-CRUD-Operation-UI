@@ -1,0 +1,66 @@
+<h2>Employee Form</h2>
+
+<form #empForm="ngForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label for="firstName">First Name</label><br>
+    <input type="text" id="firstName" name="firstName"
+           [(ngModel)]="employee.firstName"
+           required />
+  </div>
+
+  <div>
+    <label for="lastName">Last Name</label><br>
+    <input type="text" id="lastName" name="lastName"
+           [(ngModel)]="employee.lastName"
+           required />
+  </div>
+
+  <div>
+    <label for="email">Email</label><br>
+    <input type="email" id="email" name="email"
+           [(ngModel)]="employee.email"
+           required />
+  </div>
+
+  <div>
+    <label for="phoneNo">Phone No</label><br>
+    <input type="text" id="phoneNo" name="phoneNo"
+           [(ngModel)]="employee.phoneNo" />
+  </div>
+
+  <div>
+    <label for="departmentId">Department ID</label><br>
+    <input id="departmentId" name="departmentId"
+           [(ngModel)]="employee.departmentId" />
+  </div>
+
+
+  <div>
+    <label for="jobTitle">Job Title</label><br>
+    <input type="text" id="jobTitle" name="jobTitle"
+           [(ngModel)]="employee.jobTitle" />
+  </div>
+
+  <div>
+    <label for="dateOfJoining">Date of Joining</label><br>
+    <input type="date" id="dateOfJoining" name="dateOfJoining"
+           [(ngModel)]="employee.dateOfJoining" />
+  </div>
+
+  <div>
+    <label for="salary">Salary</label><br>
+    <input id="salary" name="salary"
+           [(ngModel)]="employee.salary" />
+  </div>
+
+  <div>
+    <label for="status">Status</label><br>
+    <input type="text" id="status" name="status"
+           [(ngModel)]="employee.status" />
+  </div>
+
+  <br>
+  <button type="submit">Save Employee</button>
+
+</form>
