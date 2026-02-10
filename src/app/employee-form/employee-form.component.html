@@ -21,12 +21,19 @@
     <input type="email" id="email" name="email"
            [(ngModel)]="employee.email"
            required />
+
+           <small *ngIf="emailExist" style="color:red">
+            Email already exists
+          </small>
   </div>
 
   <div>
     <label for="phoneNo">Phone No</label><br>
     <input type="text" id="phoneNo" name="phoneNo"
            [(ngModel)]="employee.phoneNo" />
+          <small *ngIf="phoneExist" style="color:red">
+            PhoneNo already exists
+          </small>
   </div>
 
   <div>
@@ -60,7 +67,14 @@
            [(ngModel)]="employee.status" />
   </div>
 
-  <br>
-  <button type="submit">Save Employee</button>
+<div class="d-flex justify-content-between mt-3"> 
+    <button type="submit">
+      {{ isEdit ? 'Update Employee' : 'Save Employee' }}
+    </button>
+
+  <button type="reset" class="btn btn-secondary">Reset</button>
+</div>
+
+ 
 
 </form>

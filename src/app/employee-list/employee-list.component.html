@@ -1,0 +1,38 @@
+<hr>
+
+<h2>Employee List</h2>
+
+<table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Department</th>
+      <th>Job Title</th>
+      <th>Salary</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let emp of employees">
+      <td>{{ emp.firstName }}</td>
+      <td>{{ emp.lastName }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.phoneNo }}</td>
+      <td>{{ emp.departmentId }}</td>
+      <td>{{ emp.jobTitle }}</td>
+      <td>{{ emp.salary }}</td>
+      <td>{{ emp.status }}</td>
+      <td>
+
+      <button (click)="editEmployee(emp)" type="button">Edit✏️</button>
+      <button (click)="deleteEmployee(emp.employeeId)">Delete ❌</button>
+
+      </td>
+    </tr>
+  </tbody>
+</table>

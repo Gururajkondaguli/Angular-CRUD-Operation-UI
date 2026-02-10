@@ -1,60 +1,72 @@
-/* Center the form on the page */
+/* Global form container */
 form {
-  max-width: 500px;
+  max-width: 600px;
   margin: 20px auto;
   padding: 20px;
-
-  border: 1px solid #ddd;
+  background: #f8f9fa; /* light gray background */
+  border: 1px solid #dee2e6;
   border-radius: 8px;
-  background-color: #f9f9f9;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 
-/* Form heading */
-h2 {
-  text-align: center;
+/* Headings */
+form h2 {
   margin-bottom: 20px;
-  color: #333;
+  color: #343a40;
 }
 
-/* Input fields */
-input {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 12px;
+/* Form groups */
+form div {
+  margin-bottom: 15px;
+}
 
-  border: 1px solid #ccc;
+/* Labels */
+form label {
+  font-weight: 500;
+  color: #495057;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* Inputs */
+form input[type="text"],
+form input[type="email"],
+form input[type="date"],
+form input[id="salary"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
   border-radius: 4px;
   font-size: 14px;
+  transition: border-color 0.2s ease-in-out;
 }
 
-/* Focus effect */
-input:focus {
+/* Input focus effect */
+form input:focus {
+  border-color: #0d6efd; /* Bootstrap primary color */
   outline: none;
-  border-color: #007bff;
-  box-shadow: 0 0 3px rgba(0, 123, 255, 0.5);
+  box-shadow: 0 0 4px rgba(13,110,253,0.25);
 }
 
-/* Submit button */
-button {
-  width: 100%;
-  padding: 10px;
+/* Buttons container */
+form .d-flex {
+  margin-top: 20px;
+}
 
-  background-color: #007bff;
-  color: white;
-  font-size: 16px;
+/* Buttons */
+form button {
+  min-width: 120px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
 
+/* Reset button custom color */
+form .btn-secondary {
+  background-color: #6c757d;
   border: none;
-  border-radius: 4px;
-  cursor: pointer;
 }
 
-/* Disabled button */
-button:disabled {
-  background-color: #aaa;
-  cursor: not-allowed;
-}
-
-/* Optional: spacing for <br> */
-br {
-  display: none;
+form .btn-secondary:hover {
+  background-color: #5a6268;
 }
