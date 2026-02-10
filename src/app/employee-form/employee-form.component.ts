@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { OnInit } from '@angular/core';
+import { EmployeeStateService } from '../services/employee-state.service';
 import { Employee } from '../models/employee.model';
 import { EmployeeService } from '../services/employee.service';
 
@@ -7,7 +9,7 @@ import { EmployeeService } from '../services/employee.service';
   templateUrl: './employee-form.component.html',
   styleUrls: ['./employee-form.component.css']
 })
-export class EmployeeFormComponent {
+export class EmployeeFormComponent implements OnInit {
 
   emailExist=false;
   phoneExist=false;
@@ -27,7 +29,9 @@ export class EmployeeFormComponent {
   };
 
 
-    constructor(private empService: EmployeeService) {}
+    constructor(private empService: EmployeeService,
+      private empState: EmployeeStateService
+    ) {}
 
         // onSubmit() {
         //   this.empService.insertEmployee(this.employee).subscribe({
@@ -58,43 +62,57 @@ export class EmployeeFormComponent {
         // }
 
 
-    onSubmit() {
+onSubmit() {
 
-    this.emailExist=false;
-    this.phoneExist=false;
+  this.emailExist = false;
+  this.phoneExist = false;
 
+  // 🔹 UPDATE case
+  if (this.isEdit && this.employee.employeeId) {
 
-  this.empService.insertEmployee(this.employee).subscribe({
-    next: () => {
-      alert('Employee inserted successfully 🎉');
+    this.empService
+      .updateEmployee(this.employee.employeeId, this.employee)
+      .subscribe({
+        next: () => {
+          alert('Employee updated successfully ✅');
 
-      // refresh table
-      this.empService.notifyRefresh();
-      this.resetForm();
-    },
-    error: (err) => {
-      console.error(err);
+          this.empService.notifyRefresh();
+          this.resetForm();
+          this.isEdit = false;
+        },
+        error: err => {
+          console.error('UPDATE ERROR 👉', err);
+          alert('Update failed ❌');
+        }
+      });
 
-      // ✅ handle already-exist cases
-      if (err.status === 409) {
-         const msg = err.error?.message || err.error || '';
+  } 
+  // 🔹 INSERT case
+  else {
 
-         if(msg.includes('Email'))
-         {
-            this.emailExist=true;
-         }
+    this.empService.insertEmployee(this.employee).subscribe({
+      next: () => {
+        alert('Employee inserted successfully 🎉');
 
-         if(msg.includes('Phone'))
-         {
-            this.phoneExist=true;
-         }
+        this.empService.notifyRefresh();
+        this.resetForm();
+      },
+      error: (err) => {
+        console.error(err);
+
+        if (err.status === 409) {
+          const msg = err.error?.message || '';
+
+          if (msg.includes('Email')) this.emailExist = true;
+          if (msg.includes('Phone')) this.phoneExist = true;
+        } else {
+          alert('Something went wrong ❌');
+        }
       }
-      else {
-        alert('Something went wrong ❌');
-      }
-    }
-  });
+    });
+  }
 }
+
 
 
 
@@ -111,6 +129,17 @@ export class EmployeeFormComponent {
       status: ''
     };
   }
+
+
+      ngOnInit(): void {
+        this.empState.employee$.subscribe((emp) => {
+          if (emp) {
+            this.employee = { ...emp };
+            this.isEdit = true;
+          }
+        });
+      }
+
 
   
 }

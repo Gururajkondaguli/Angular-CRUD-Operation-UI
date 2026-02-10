@@ -2,6 +2,8 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import {EmployeeService} from '../services/employee.service'
 import { Subscription } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { Employee } from '../models/employee.model';
+import { EmployeeStateService } from '../services/employee-state.service';
 
 @Component({
   selector: 'app-employee-list',
@@ -17,7 +19,8 @@ export class EmployeeListComponent implements OnInit,OnDestroy {
   
   private refreshSub!: Subscription;
 
-  constructor(private empService: EmployeeService) {}
+  constructor(private empService: EmployeeService,
+    private empState: EmployeeStateService) {}
 
   ngOnInit(): void {
     this.loadEmployees();
@@ -62,10 +65,9 @@ export class EmployeeListComponent implements OnInit,OnDestroy {
           }
         }
 
-          editEmployee(emp: any) {
-            console.log('EDIT CLICKED 👉', emp);
-            this.employee = { ...emp };
-            this.isEdit = true;
+          editEmployee(emp: Employee) {
+          console.log('EDIT CLICKED 👉', emp);
+          this.empState.setEmployee({ ...emp });
           }
 
           ngOnDestroy(): void {
