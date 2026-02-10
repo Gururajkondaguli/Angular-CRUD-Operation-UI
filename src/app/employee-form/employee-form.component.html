@@ -67,10 +67,11 @@
            [(ngModel)]="employee.status" />
   </div>
 
-<div class="d-flex justify-content-between mt-3"> 
-    <button type="submit">
+    <div class="d-flex justify-content-between mt-3"> 
+    <button type="submit" [disabled]="empForm.invalid">
       {{ isEdit ? 'Update Employee' : 'Save Employee' }}
     </button>
+
 
   <button type="reset" class="btn btn-secondary">Reset</button>
 </div>

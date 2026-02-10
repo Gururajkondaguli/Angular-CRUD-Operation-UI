@@ -1,0 +1,105 @@
+/* Section spacing */
+hr {
+  margin: 40px 0 24px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Table wrapper for responsiveness */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Table header */
+thead {
+  background-color: #008CBA;
+  color: #fff;
+}
+
+th {
+  padding: 12px 10px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Table body cells */
+td {
+  padding: 10px;
+  font-size: 14px;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+}
+
+/* Row hover effect */
+tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Actions column */
+td:last-child {
+  white-space: nowrap;
+}
+
+/* Action buttons */
+button {
+  border: none;
+  padding: 6px 10px;
+  margin-right: 6px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Edit button */
+button:first-child {
+  background-color: #04AA6D;
+  color: #fff;
+}
+
+button:first-child:hover {
+  background-color: #107a49;
+}
+
+/* Delete button */
+button:last-child {
+  background-color: #f44336;
+  color: #fff;
+}
+
+button:last-child:hover {
+  background-color: #ca4857;
+}
+
+/* Empty state (optional future use) */
+tbody tr td {
+  color: #212529;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+  table {
+    font-size: 13px;
+  }
+
+  th,
+  td {
+    padding: 8px 6px;
+  }
+
+  button {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}

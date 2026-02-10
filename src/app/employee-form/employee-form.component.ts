@@ -132,7 +132,7 @@ onSubmit() {
 
 
       ngOnInit(): void {
-        this.empState.employee$.subscribe((emp) => {
+        this.empState.employee$.subscribe((emp:any) => {
           if (emp) {
             this.employee = { ...emp };
             this.isEdit = true;

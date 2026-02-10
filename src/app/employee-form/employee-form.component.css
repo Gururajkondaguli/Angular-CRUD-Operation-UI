@@ -1,72 +1,116 @@
-/* Global form container */
+/* Form container */
 form {
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 20px;
-  background: #f8f9fa; /* light gray background */
-  border: 1px solid #dee2e6;
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 24px;
+  background-color: #ffffff;
   border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* Headings */
-form h2 {
-  margin-bottom: 20px;
-  color: #343a40;
+/* Heading */
+h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-weight: 600;
+  color: #333;
 }
 
 /* Form groups */
-form div {
-  margin-bottom: 15px;
+form > div {
+  margin-bottom: 16px;
 }
 
 /* Labels */
-form label {
+label {
   font-weight: 500;
-  color: #495057;
-  display: block;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
+  display: inline-block;
+  color: #444;
 }
 
 /* Inputs */
-form input[type="text"],
-form input[type="email"],
-form input[type="date"],
-form input[id="salary"] {
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input:not([type]) {
   width: 100%;
   padding: 8px 10px;
-  border: 1px solid #ced4da;
   border-radius: 4px;
+  border: 1px solid #ccc;
   font-size: 14px;
-  transition: border-color 0.2s ease-in-out;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* Input focus effect */
-form input:focus {
-  border-color: #0d6efd; /* Bootstrap primary color */
+/* Input focus */
+input:focus {
   outline: none;
-  box-shadow: 0 0 4px rgba(13,110,253,0.25);
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
 }
 
-/* Buttons container */
-form .d-flex {
-  margin-top: 20px;
+/* Error text */
+small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #dc3545;
+}
+
+/* Buttons row */
+.d-flex {
+  display: flex;
+}
+
+.justify-content-between {
+  justify-content: space-between;
 }
 
 /* Buttons */
-form button {
-  min-width: 120px;
-  padding: 8px 16px;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-/* Reset button custom color */
-form .btn-secondary {
-  background-color: #6c757d;
+button[type="submit"] {
+  background-color: #0d6efd;
+  color: #fff;
   border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
 }
 
-form .btn-secondary:hover {
-  background-color: #5a6268;
+button[type="submit"]:hover {
+  background-color: #0b5ed7;
+}
+
+/* Reset button */
+button[type="reset"] {
+  background-color: #6c757d;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button[type="reset"]:hover {
+  background-color: #5c636a;
+}
+
+/* Disabled submit button */
+button:disabled {
+  background-color: #b6c4e1;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  form {
+    margin: 15px;
+    padding: 18px;
+  }
+
+  .d-flex {
+    flex-direction: column;
+    gap: 10px;
+  }
 }
