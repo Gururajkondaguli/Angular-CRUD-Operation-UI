@@ -1,4 +1,4 @@
-/* Section spacing */
+/* Section spacing
 hr {
   margin: 40px 0 24px;
 }
@@ -12,7 +12,7 @@ h2 {
 
 /* Table wrapper for responsiveness */
 table {
-  width: 100%;
+  width: 90%;
   border-collapse: collapse;
   background-color: #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -102,4 +102,134 @@ tbody tr td {
     padding: 5px 8px;
     font-size: 12px;
   }
+} */
+
+/* Section spacing */
+hr {
+  margin: 40px 0 24px;
 }
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ============================= */
+/* Center Table Properly */
+/* ============================= */
+
+table {
+  width: 90%;
+  margin: 0 auto 40px auto;   /* Center horizontally */
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Table header */
+thead {
+  background-color: #008CBA;
+  color: #fff;
+}
+
+th {
+  padding: 12px 10px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Table body cells */
+td {
+  padding: 10px;
+  font-size: 14px;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+}
+
+/* Row hover effect */
+tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Actions column */
+td:last-child {
+  white-space: nowrap;
+}
+
+/* Submit button - Slightly deeper blue than table */
+button[type="submit"] {
+  background-color: #006f9a;   /* Darker than #008CBA */
+  color: #fff;
+  border: none;
+  margin-left: 17px;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #005a7c;
+}
+
+/* Reset button - Muted teal grey */
+button[type="reset"] {
+  background-color: #5f7f89;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button[type="reset"]:hover {
+  background-color: #4b666f;
+}
+
+/* Edit button - Cool green (not bootstrap green) */
+.btn-edit {
+  background-color: #65f1f1;
+  color: #fff;
+}
+
+.btn-edit:hover {
+  background-color: #167a61;
+}
+
+/* Delete button - Soft modern red */
+.btn-delete {
+  background-color: #d64545;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background-color: #b93737;
+}
+
+
+/* Responsive table */
+@media (max-width: 768px) {
+  table {
+    width: 95%;
+    font-size: 13px;
+  }
+
+  th,
+  td {
+    padding: 8px 6px;
+  }
+
+  button {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}
+

@@ -22,13 +22,13 @@ export class EmployeeListComponent implements OnInit,OnDestroy {
   constructor(private empService: EmployeeService,
     private empState: EmployeeStateService) {}
 
-  ngOnInit(): void {
-    this.loadEmployees();
+        ngOnInit(): void {
+          this.loadEmployees();
 
-      this.refreshSub = this.empService.refresh$.subscribe(() => {
-      this.loadEmployees();
-    });
-  }
+            this.refreshSub = this.empService.refresh$.subscribe(() => {
+            this.loadEmployees();
+          });
+        }
        onSubmit() {
           if (this.isEdit) {
             this.empService
@@ -104,6 +104,8 @@ export class EmployeeListComponent implements OnInit,OnDestroy {
           }
         }
 
+
+        
   resetForm() {
     this.employee = {};
     this.isEdit = false;

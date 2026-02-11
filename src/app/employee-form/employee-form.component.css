@@ -25,22 +25,27 @@ form > div {
 label {
   font-weight: 500;
   margin-bottom: 6px;
+  margin-left: 19px;
   display: inline-block;
   color: #444;
 }
 
 /* Inputs */
+/* Inputs */
 input[type="text"],
 input[type="email"],
 input[type="date"],
 input:not([type]) {
-  width: 100%;
+  width: 90%;              /* Reduce width */
+  display: block;          /* Needed for margin auto */
+  margin: 0 auto;          /* Center horizontally */
   padding: 8px 10px;
   border-radius: 4px;
   border: 1px solid #ccc;
   font-size: 14px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
+
 
 /* Input focus */
 input:focus {
@@ -49,9 +54,20 @@ input:focus {
   box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
 }
 
+input.ng-invalid.ng-touched
+{
+  outline: none;
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.15rem rgba(220, 53, 69, 0.25);
+
+}
+
+
+
 /* Error text */
 small {
   display: block;
+  margin-left: 19px;
   margin-top: 4px;
   font-size: 12px;
   color: #dc3545;
@@ -71,6 +87,7 @@ button[type="submit"] {
   background-color: #0d6efd;
   color: #fff;
   border: none;
+  margin-left: 17px;
   padding: 8px 18px;
   border-radius: 4px;
   font-size: 14px;
@@ -135,7 +152,7 @@ button:disabled {
 
 /* Delete Button */
 .btn-delete {
-  background-color: #dc3545;
+  background-color: rgb(111, 217, 224);
   color: #fff;
 }
 
