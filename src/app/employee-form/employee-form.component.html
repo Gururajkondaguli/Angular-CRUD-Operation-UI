@@ -1,81 +1,140 @@
-<h2>Employee Form</h2>
+<!-- <h2>Employee Form</h2>
 
-<form #empForm="ngForm" (ngSubmit)="onSubmit()">
+<form  (ngSubmit)="onSubmit()"  [formGroup]="employeeForm">
 
   <div>
     <label for="firstName">First Name</label><br>
-    <input type="text" id="firstName" name="firstName"
-           [(ngModel)]="employee.firstName"
-           required />
+    <input type="text" id="firstName" name="firstName" formControlName="full_name"/>
+    <small *ngIf="employeeForm.get('full_name')?.invalid && employeeForm.get('full_name')?.touched">Name is required (min 3 chars)</small>
   </div>
 
   <div>
     <label for="lastName">Last Name</label><br>
-    <input type="text" id="lastName" name="lastName"
-           [(ngModel)]="employee.lastName"
-           required />
+    <input type="text" id="lastName" name="lastName" [(ngModel)]="employee.lastName" required />
   </div>
 
   <div>
     <label for="email">Email</label><br>
-    <input type="email" id="email" name="email"
-           [(ngModel)]="employee.email"
-           required />
-
-           <small *ngIf="emailExist" style="color:red">
-            Email already exists
-          </small>
+    <input type="email" id="email" name="email" [(ngModel)]="employee.email" required />
+    <small *ngIf="emailExist" style="color:red">Email already exists</small>
   </div>
 
   <div>
     <label for="phoneNo">Phone No</label><br>
-    <input type="text" id="phoneNo" name="phoneNo"
-           [(ngModel)]="employee.phoneNo" />
-          <small *ngIf="phoneExist" style="color:red">
-            PhoneNo already exists
-          </small>
+    <input type="text" id="phoneNo" name="phoneNo" [(ngModel)]="employee.phoneNo" />
+    <small *ngIf="phoneExist" style="color:red">PhoneNo already exists</small>
   </div>
 
   <div>
     <label for="departmentId">Department ID</label><br>
-    <input id="departmentId" name="departmentId"
-           [(ngModel)]="employee.departmentId" />
+    <input id="departmentId" name="departmentId" [(ngModel)]="employee.departmentId" />
   </div>
 
 
   <div>
     <label for="jobTitle">Job Title</label><br>
-    <input type="text" id="jobTitle" name="jobTitle"
-           [(ngModel)]="employee.jobTitle" />
+    <input type="text" id="jobTitle" name="jobTitle" [(ngModel)]="employee.jobTitle" />
   </div>
 
   <div>
     <label for="dateOfJoining">Date of Joining</label><br>
-    <input type="date" id="dateOfJoining" name="dateOfJoining"
-           [(ngModel)]="employee.dateOfJoining" />
+    <input type="date" id="dateOfJoining" name="dateOfJoining" [(ngModel)]="employee.dateOfJoining" />
   </div>
 
   <div>
     <label for="salary">Salary</label><br>
-    <input id="salary" name="salary"
-           [(ngModel)]="employee.salary" />
+    <input id="salary" name="salary" [(ngModel)]="employee.salary" />
   </div>
 
   <div>
     <label for="status">Status</label><br>
-    <input type="text" id="status" name="status"
-           [(ngModel)]="employee.status" />
+    <input type="text" id="status" name="status" [(ngModel)]="employee.status" />
   </div>
 
     <div class="d-flex justify-content-between mt-3"> 
-    <button type="submit" [disabled]="empForm.invalid">
+    <button type="submit"  >
       {{ isEdit ? 'Update Employee' : 'Save Employee' }}
     </button>
 
 
   <button type="reset" class="btn btn-secondary">Reset</button>
 </div>
+</form> -->
 
- 
+
+
+<h2>Employee Form</h2>
+
+<form (ngSubmit)="onSubmit()" [formGroup]="employeeForm">
+
+  <div>
+    <label>First Name</label><br>
+    <input type="text" formControlName="firstName" />
+    <small *ngIf="employeeForm.get('firstName')?.invalid && employeeForm.get('firstName')?.touched">
+      Name is required (min 3 chars)
+    </small>
+  </div>
+
+  <div>
+    <label>Last Name</label><br>
+    <input type="text" formControlName="lastName" />
+    <small *ngIf="employeeForm.get('lastName')?.invalid && employeeForm.get('lastName')?.touched">
+      Last Name is required (min 3 chars)
+    </small>
+  </div>
+
+  <div>
+    <label>Email</label><br>
+    <input type="email" formControlName="email" />
+    <small *ngIf="employeeForm.get('email')?.invalid && employeeForm.get('email')?.touched">Enter Valid Email ID</small>
+    <!-- <small *ngIf="emailExist" style="color:red">Email already exists</small> -->
+  </div>
+
+  <div>
+    <label>Phone No</label><br>
+    <input type="text" formControlName="phoneNo"/>
+    <small *ngIf="employeeForm.get('phoneNo')?.invalid && employeeForm.get('phoneNo')?.touched">Enter Valid Phone Number</small>
+    <!-- <small *ngIf="phoneExist" style="color:red">PhoneNo already exists</small> -->
+  </div>
+
+  <div>
+    <label>Department ID</label><br>
+    <input type="number" formControlName="departmentId" />
+    <small *ngIf="employeeForm.get('department')?.invalid && employeeForm.get('department')?.touched">Enter Department ID</small>
+  </div>
+
+  <div>
+    <label>Job Title</label><br>
+    <input type="text" formControlName="jobTitle" />
+    <small *ngIf="employeeForm.get('jobTitle')?.invalid && employeeForm.get('JobTitle')?.touched">Enter Job Title</small>
+  </div>
+
+  <div>
+    <label>Date of Joining</label><br>
+    <input type="date" formControlName="dateOfJoining" />
+    <small *ngIf="employeeForm.get('dateOfJoining')?.invalid && employeeForm.get('dateOfJoining')?.touched">Enter Date of Joining</small>
+  </div>
+
+  <div>
+    <label>Salary</label><br>
+    <input formControlName="salary" />
+    <small *ngIf="employeeForm.get('salary')?.invalid && employeeForm.get('salary')?.touched">Enter salary</small>
+  </div>
+
+  <div>
+    <label>Status</label><br>
+    <input type="text" formControlName="status" />
+    <small *ngIf="employeeForm.get('status')?.invalid && employeeForm.get('status')?.touched">Enter Status</small>
+  </div>
+
+  <div class="d-flex justify-content-between mt-3">
+    <button type="submit">
+      {{ isEdit ? 'Update Employee' : 'Save Employee' }}
+    </button>
+
+    <button type="button" (click)="resetForm()">
+      Reset
+    </button>
+  </div>
 
 </form>

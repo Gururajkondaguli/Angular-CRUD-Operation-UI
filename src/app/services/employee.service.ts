@@ -8,44 +8,36 @@ import { Observable, Subject } from 'rxjs';
 })
 export class EmployeeService {
 
+  constructor(private http: HttpClient) {}
+
   private apiUrl = 'https://localhost:7209/api/employee';
   private refreshRequired = new Subject<void>(); 
   refresh$=this.refreshRequired.asObservable();
   // change port if needed
 
-  constructor(private http: HttpClient) {}
-
  insertEmployee(emp: Employee) {
-  return this.http.post(
-    `${this.apiUrl}/insert`,
-    emp,
+  return this.http.post(`${this.apiUrl}/insert`,emp,
     { responseType: 'text' } // 🔥 IMPORTANT FIX
   );
-}
+  }
 
 
   getAllEmployees(): Observable<Employee[]> {
     return this.http.get<Employee[]>(`${this.apiUrl}/getall`);
   }
 
-updateEmployee(id: number, emp: Employee): Observable<any> {
-  return this.http.put(
-    `${this.apiUrl}/update/${id}`,
-    emp,
-    { responseType: 'text' }   // 🔥 REQUIRED
-  );
-}
+  updateEmployee(id: number, emp: Employee): Observable<any> {
+    return this.http.put(`${this.apiUrl}/update/${id}`,emp,
+      { responseType: 'text' }   // 🔥 REQUIRED
+    );
+  }
 
-
-
-deleteEmployee(id: number) {
-  return this.http.delete(
-    `${this.apiUrl}/delete/${id}`,
-    { responseType: 'text' }
-  );
-}
-
-
+  deleteEmployee(id: number) {
+    return this.http.delete(`${this.apiUrl}/delete/${id}`,
+      { responseType: 'text' }
+    );
+  }
+  
   notifyRefresh() {
     this.refreshRequired.next();
   }
